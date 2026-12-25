@@ -1,37 +1,36 @@
 ASSET MANIFEST — THE TRADE WAR: TRUMP VS. CHINA
 
 User-supplied illustrations (rights not independently verified; not archival photographs):
-  assets\01_trump_xi_standoff.png
-  assets\02_global_shipping_routes.png
-  assets\03_tariff_evidence_board.png
-  assets\04_supply_chain_impact.png
+  assets\\01_trump_xi_standoff.png
+  assets\\02_global_shipping_routes.png
+  assets\\03_tariff_evidence_board.png
+  assets\\04_supply_chain_impact.png
 
 Original project graphics:
-  assets\evidence-board.png — eight connected portrait compositions, including
+  assets\\evidence-board.png — eight connected portrait compositions, including
     reconstructed investigation, USTR report, tariff, agreement, and unresolved
     conflict documents. Documents are illustrative, not facsimiles.
-  work\shipping\*.png — illustrative US-China locator map and moving ship.
-  work\industry\*.png — stylized agriculture and industry sequence.
-  work\stamp.png — original 25% stamp.
-  work\date-*\*.png — original typed date-card sequences.
-  work\circle\*.png and work\string\*.png — original animated annotations.
-  work\end-title.png — original final thesis card.
+  work\\shipping\\*.png — illustrative US-China locator map and moving ship.
+  work\\industry\\*.png — stylized agriculture and industry sequence.
+  work\\stamp.png — original 25% stamp.
+  work\\date-*\\*.png — original typed date-card sequences.
+  work\\circle\\*.png and work\\string\\*.png — original animated annotations.
+  work\\end-title.png — original final thesis card.
 
 Audio:
-  voiceover\vo.mp3 — synthetic Microsoft David voice reading the supplied script.
-  work\sound-bed.wav — synthesized using the bundled sound_bed.py.
-  voiceover\words.json — faster-whisper base word timestamps, machine-estimated.
-  voiceover\scenes.json — exact scene boundaries and speech speed adjustment.
+  voiceover\\vo.mp3 — synthetic Microsoft David voice reading the supplied script.
+  work\\voice-N.wav — original per-scene TTS masters (preserve these).
+  work\\voice-fit-N.wav — legacy time-fitted files from the defective 85-second cut;
+    do not use for future renders.
+  voiceover\\words.json — faster-whisper base word timestamps, machine-estimated.
+  voiceover\\scenes.json — legacy fixed scene boundaries and speed adjustment;
+    regenerate from actual source audio after implementing NATURAL_NARRATION_FIX_PROMPT.md.
 
-Shot list (times in seconds; word triggers are machine-aligned estimates):
-  00–09: illustrated standoff, slow push; hook and tariffs.
-  09–19: 2017 investigation and March 2018 report, typed date; camera travels right.
-  19–30: July 2018 tariff card, 25% stamp at 22.64, circle at $34 billion.
-  30–41: retaliation and shipping; illustrative ship insert at 30.5–33.5.
-  41–52: agricultural and supply-chain effects; industry insert at 43–46.
-  52–64: Phase One agreement, typed date and circle at $200 billion.
-  64–75: unresolved issues and remaining tariffs, slow push.
-  75–85: global rivalry, pullback to full board and final thesis title.
+Timing status:
+  The previous 85-second timing and insert positions are superseded.
+  Rebuild all scene, camera, overlay, insert, cue, splice, and QC timestamps
+  from actual natural-rate narration. Audio is the master clock.
+  Do not use narration time-stretching, atempo, asetrate, or speech trimming.
 
 Historical verification:
   USTR Section 301 initiation and March 2018 report:
