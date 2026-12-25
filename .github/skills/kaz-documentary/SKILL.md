@@ -7,36 +7,41 @@ description: This skill should be used when the user asks to "make a Kaz documen
 
 Build narrated documentary videos in code, in the Kaz evidence-board style. Optionally cut in vintage 2D silent-film sections for key moments. Render to MP4 with the voiceover, music bed and SFX.
 
-Bundled scripts are in `.github/skills/kaz-documentary/scripts/` relative to the workspace root. In this workspace, replace `python3` in the examples with the workspace's `.venv\Scripts\python.exe` on Windows and use Git Bash for the `.sh` scripts; see `.github/README.md` for setup.
+Bundled scripts are in `.github/skills/kaz-documentary/scripts/` relative to the workspace root. In this workspace, replace `python3` in the examples with the workspace's `.venv\\Scripts\\python.exe` on Windows and use Git Bash for the `.sh` scripts; see `.github/README.md` for setup.
 
 | Script | Role |
 |---|---|
 | `board_engine.py` | Evidence-board renderer: one world surface, a camera with keyframes, pinned cards, tags, strings, circles, stamps, year card, thesis card, end title, grain and vignette. |
-| `vintage_engine.py` | Vintage 2D silent-film renderer: sepia street map, side-view street scene with a car and figures, an intertitle card, boiling lines on twos, grain, scratches, flicker, gate weave and iris wipes. |
+| `vintage_engine.py` | Vintage 2D silent-film renderer: sepia street map, side-view street scene, intertitle card, boiling lines, grain, scratches, flicker, gate weave and iris wipes. |
 | `align_timing.py` | Estimates sentence start times from the script and silence detection, for when Whisper is unavailable. |
 | `sound_bed.py` | Synthesizes a drone, pulse and SFX from a cue JSON. No downloads. |
 | `splice.sh` | Replaces a frame range of the board video with a vintage insert. |
 | `mix_and_mux.sh` | Ducks the bed under the voice, normalizes to -14 LUFS and outputs a shareable MP4. |
 
-Both engines are worked examples from a real project (Sarajevo 1914). For each new video, copy them into a project folder and edit the data blocks: asset paths, card layout, camera keys, tags, lines, ellipses, overlay times and scene drawings. Keep the rendering machinery as it is.
+Both engines are worked examples from a real project. For each new video, copy them into a project folder and edit the data blocks: asset paths, card layout, camera keys, tags, lines, ellipses, overlay times and scene drawings. Keep rendering machinery intact unless a concrete project requirement requires changes.
 
 Read `references/style-guide.md` before planning shots. Read `references/engine-guide.md` before editing an engine.
 
 ## Workflow
 
-1. **Intake.** Collect the voiceover (or script), the images, aspect ratio (16:9 by default), resolution (1080p by default), and which moments should become vintage 2D sections. Use the defaults when unstated and say so.
-2. **Assets rule.** Photos of real people and real archival photos must come from the user. Never download photos of real people from the web. Suggest public-domain sources (Wikimedia Commons, the Library of Congress). Generate maps, notes, stamps, labels, intertitles and 2D drawings yourself. Never recreate a real outlet's logo or masthead; use the user's screenshot or a generic masthead.
-3. **Timing.** Try faster-whisper for word timestamps if installed and a model is available. If unavailable, ask for the script text and run a copy of `align_timing.py` after editing its sentence list, `vo.mp3` input, and `D` duration to match the actual voiceover; sanity-check the starts against the pause list it prints.
-4. **Shot list.** One beat per sentence. For each beat give the time range, beat recipe (style-guide §2), assets, trigger word and camera move. Mark vintage-2D beats. Share it briefly along with any missing images.
-5. **Build the board.** Copy `board_engine.py` and edit the data blocks. Render stills at one timestamp per beat (`python3 board_engine.py stills 2,9,22,...`), tile them into a contact sheet, and look at it. Fix layout, colour (frames are BGR), font glyphs and camera targets before the full render. Locate map coordinates by drawing a grid over the map image.
-6. **Build vintage inserts.** Copy `vintage_engine.py`, set `T0`/`T1` to the insert's frame range, redraw the scenes for the story, and keep the film treatment, twos, iris wipes and the red-only accent. Check stills, especially the order of action relative to the voiceover.
-7. **Render.** Split the full render into chunks, one process per CPU core (`python3 board_engine.py full START END part.mp4`), then concat. Render each insert, then run `splice.sh`.
-8. **Sound.** Write a cue JSON (whooshes on camera moves, typing on tags, thuds on stamps, shots, scratches on circles, `film` and `engine` ranges over inserts), run `sound_bed.py`, then `mix_and_mux.sh`.
-9. **QC and deliver.** Pull five or so frames around each insert boundary and key mark. Check that marks land on their words, no text is cut off, and there are no glyph boxes. Send the MP4 with a short description of what happens, and note that timing was estimated if Whisper wasn't used.
+1. **Intake.** Collect voiceover/script, images, aspect ratio (16:9 default), resolution (1080p default), and optional vintage 2D moments. Use defaults when unstated.
+2. **Assets rule.** Photos of real people and real archival photos must come from the user. Never download photos of real people from the web. Suggest public-domain sources. Generate maps, notes, stamps, labels, intertitles and 2D drawings yourself. Never recreate a real outlet's logo or masthead.
+3. **Voice and timing — narration is the master clock.** Generate or use the narration at its natural/default speaking rate. Measure the actual rendered audio. Do not time-stretch, speed up, slow down, truncate, or fit speech into scene durations or a target runtime. Do not use FFmpeg `atempo`, `asetrate`, playback-rate changes, or speech `atrim` to solve a runtime mismatch. Preserve meaningful sentence pauses. Scene durations are estimates only. If the voiceover is longer than planned, extend the video and retime visuals. If a shorter runtime is required, edit the script first, regenerate at natural rate, and never accelerate speech.
+4. **Alignment.** Prefer faster-whisper word timestamps on the final assembled voiceover. Otherwise use actual source clip durations plus known concatenation offsets; use `align_timing.py` only as an estimate and verify. Never allocate scene timing by character count or fixed duration. Record scene and word times in one shared timing manifest.
+5. **Shot list.** One beat per sentence. For each beat provide actual time range from narration, recipe, assets, trigger word and camera move. Mark vintage-2D beats.
+6. **Build board.** Copy `board_engine.py` and edit data blocks. Render stills at representative word/scene timestamps, make a contact sheet, inspect layout, colours, glyphs and camera targets.
+7. **Vintage inserts.** Set insert ranges from the actual narration timestamps. Keep film treatment, twos, iris wipes and red-only accent. Verify action order against spoken words.
+8. **Render.** Render the full visual timeline through the measured voiceover duration plus any planned outro hold. Split into chunks if useful. No fixed-duration truncation.
+9. **Sound.** Generate a cue JSON spanning the actual video duration. Add whooshes, typing, stamp impacts and film/engine ranges at actual aligned events. Keep all SFX/music below narration. Mix without changing narration speed or duration.
+10. **QC and deliver.** Check every spoken line, timing alignment, insert boundaries, no clipped text, no black frames, full decode, balanced audio and correct stream metadata. Final video must be at least as long as the narration. Log measured audio/video duration, frame count, TTS rate and confirm narration time-stretch factor is exactly 1.0.
 
 ## Rules
 
-- Keep one continuous camera with no hard cuts, except planned world changes (iris wipes into and out of vintage inserts, a glitch into the end title).
-- Use red only for meaning: circles, strings, stamps, key labels and the end title.
-- Keep violence non-graphic: flash, smoke and an intertitle, never blood or wounds.
-- Keep the file small: shareable encodes at CRF 24. Grain inflates the bitrate.
+- Keep one continuous camera with no hard cuts, except planned world changes (iris wipes into/out of vintage inserts, glitch into end title).
+- Use red only for meaning: circles, strings, stamps, key labels and end title.
+- Keep violence non-graphic.
+- Keep the file small: shareable encodes at CRF 24. Grain inflates bitrate.
+
+## Absolute timing rule
+
+**Never sacrifice natural narration to satisfy a visual runtime target. Audio is authoritative; visuals must adapt. A 100-second documentary with natural narration is preferable to an 85-second documentary with rushed narration.**
