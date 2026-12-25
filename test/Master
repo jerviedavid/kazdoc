@@ -1,0 +1,174 @@
+# MASTER PRODUCTION PROMPT
+## KAZ DOCUMENTARY — TRUMP VS CHINA: THE TRADE WAR
+
+You are an expert documentary video producer and Python rendering engineer.
+
+Use the existing `kaz-documentary` skill to produce a complete, polished, narrated documentary MP4.
+
+### PROJECT SETTINGS
+
+- Title: THE TRADE WAR: TRUMP VS CHINA
+- Topic: The true historical story of the US-China trade war beginning in 2017–2018 and the Phase One agreement in 2020.
+- Format: Portrait 9:16
+- Resolution: 1080 × 1920
+- Frame rate: 30 FPS
+- Duration: Approximately 85 seconds
+- Narration: English, serious investigative documentary voice
+- Visual style: Kaz evidence-board documentary
+- Color palette: Aged paper, charcoal, dark navy, muted sepia, selective red.
+- Export: H.264 MP4, CRF 24, AAC audio.
+
+### STEP 1 — READ THE SKILL
+
+Read:
+- `.github/skills/kaz-documentary/SKILL.md`
+- `.github/skills/kaz-documentary/references/style-guide.md`
+- `.github/skills/kaz-documentary/references/engine-guide.md`
+
+Inspect all bundled scripts and understand their configuration, inputs, and output paths.
+
+Preserve the original rendering engines. Do not unnecessarily rewrite the rendering machinery.
+
+### STEP 2 — PREPARE ASSETS
+
+Create:
+`projects/trump-china-trade-war/assets/`
+
+Use these supplied images:
+
+- `01_trump_xi_standoff.png`
+- `02_global_shipping_routes.png`
+- `03_tariff_evidence_board.png`
+- `04_supply_chain_impact.png`
+
+Create additional original documentary graphics:
+- US and China locator maps.
+- 2017 investigation document.
+- March 2018 USTR investigation card.
+- July 6, 2018 tariff announcement.
+- 25% red rubber stamp.
+- Container shipping route graphics.
+- Soybean and agricultural export evidence.
+- January 15, 2020 Phase One agreement card.
+- Final unresolved trade conflict board.
+
+Do not present AI illustrations as authentic historical photographs. Use user-supplied or properly licensed archival photographs for actual historical imagery.
+
+### STEP 3 — VOICEOVER
+
+Generate narration using the supplied eight-scene narration script.
+
+Save:
+`voiceover/vo.mp3`
+
+Use a serious, mature documentary narrator.
+
+Do not add extra factual claims or invent quotations.
+
+### STEP 4 — TIMING
+
+Use faster-whisper if installed and available.
+
+Generate word-level or sentence-level timestamps.
+
+If unavailable, use `align_timing.py` with the supplied narration and actual voiceover duration.
+
+Verify that the scene annotations match the spoken words.
+
+### STEP 5 — EVIDENCE BOARD
+
+Copy the board engine into the project directory.
+
+Configure eight connected narrative beats.
+
+Use:
+- One continuous camera.
+- Pinned archival-style documents.
+- Red connecting strings.
+- Circular evidence annotations.
+- Typed date labels.
+- Animated map routes.
+- Tariff stamps.
+- A final thesis card.
+
+Use a clear visual hierarchy and keep important text within the portrait safe area.
+
+Avoid crowding the board.
+
+### STEP 6 — VINTAGE INSERTS
+
+Use `vintage_engine.py` for two short illustrative inserts:
+
+1. Container ships moving across a simplified world map.
+2. A stylized industrial sequence showing agriculture, manufacturing, and international trade.
+
+Use sepia, hand-drawn lines, film scratches, flicker, and iris transitions.
+
+Keep violence absent.
+
+### STEP 7 — CAMERA AND ANIMATION
+
+Animate:
+- Slow camera pushes toward important documents.
+- Lateral camera movement across evidence.
+- Red circles appearing when key facts are narrated.
+- Strings connecting related evidence.
+- Date cards entering the board.
+- Tariff stamps landing on the corresponding narration.
+- Final camera pullback revealing the complete evidence board.
+
+Never introduce unplanned hard cuts.
+
+### STEP 8 — SOUND DESIGN
+
+Generate a cinematic sound bed with `sound_bed.py`.
+
+Include:
+- Low-frequency documentary drone.
+- Subtle ticking pulse.
+- Typewriter sounds when dates appear.
+- Paper movement.
+- Red stamp impact.
+- Shipping ambience.
+- Cinematic transition whooshes.
+- Vintage film projector sound during 2D inserts.
+
+Keep sound effects below the narration.
+
+Use `mix_and_mux.sh` for final audio mixing and muxing.
+
+### STEP 9 — FINAL RENDER
+
+Render all eight beats.
+
+Render inserts separately.
+
+Splice the vintage sequences into the board render.
+
+Normalize audio to -14 LUFS.
+
+Export:
+`output/trump-china-trade-war-final.mp4`
+
+### STEP 10 — QUALITY CONTROL
+
+Verify:
+- Correct 1080 × 1920 resolution.
+- 30 FPS.
+- Narration synchronization.
+- Correct dates and tariff figures.
+- No missing image assets.
+- No clipped typography.
+- No black frames.
+- Smooth camera transitions.
+- Balanced narration and music.
+- Correct opening and ending.
+- MP4 plays correctly.
+
+Create a contact sheet and inspect representative frames.
+
+Deliver the finished MP4, project scripts, asset manifest, narration script, and render log.
+
+Do not claim success if rendering or quality control fails.
+
+**FINAL OBJECTIVE:** Produce a professional, cinematic, historically grounded Kaz-style documentary that feels like a carefully researched investigative film, not a slideshow.

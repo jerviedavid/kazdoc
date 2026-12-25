@@ -1,0 +1,66 @@
+[
+  {
+    "scene": 1,
+    "name": "THE HOOK",
+    "start": 0.0,
+    "end": 9.0,
+    "source_seconds": 11.697551,
+    "tempo": 1.352318034682081
+  },
+  {
+    "scene": 2,
+    "name": "THE BEGINNING",
+    "start": 9.0,
+    "end": 19.0,
+    "source_seconds": 13.877279,
+    "tempo": 1.43806
+  },
+  {
+    "scene": 3,
+    "name": "THE FIRST STRIKE",
+    "start": 19.0,
+    "end": 30.0,
+    "source_seconds": 12.085714,
+    "tempo": 1.1348088262910798
+  },
+  {
+    "scene": 4,
+    "name": "ESCALATION",
+    "start": 30.0,
+    "end": 41.0,
+    "source_seconds": 12.064036,
+    "tempo": 1.1327733333333332
+  },
+  {
+    "scene": 5,
+    "name": "THE HUMAN IMPACT",
+    "start": 41.0,
+    "end": 52.0,
+    "source_seconds": 11.655918,
+    "tempo": 1.0944523943661972
+  },
+  {
+    "scene": 6,
+    "name": "THE DEAL",
+    "start": 52.0,
+    "end": 64.0,
+    "source_seconds": 16.777687,
+    "tempo": 1.4401448068669527
+  },
+  {
+    "scene": 7,
+    "name": "THE AFTERMATH",
+    "start": 64.0,
+    "end": 75.0,
+    "source_seconds": 10.797279,
+    "tempo": 1.013829014084507
+  },
+  {
+    "scene": 8,
+    "name": "THE FINAL REVEAL",
+    "start": 75.0,
+    "end": 85.0,
+    "source_seconds": 11.259683,
+    "tempo": 1.1668065284974094
+  }
+]

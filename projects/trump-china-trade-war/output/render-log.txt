@@ -1,0 +1,23 @@
+
+> ffmpeg -y -loglevel error -ss 30.5 -i C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\board.mp4 -framerate 12 -i C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\shipping\%03d.png -filter_complex [0:v]setpts=PTS-STARTPTS[board];[1:v]fps=30,scale=1080:1920:flags=lanczos,format=rgba,setpts=PTS-STARTPTS[art];[board][art]overlay=shortest=1:format=auto,format=yuv420p[v] -map [v] -frames:v 90 -r 30 -c:v libx264 -preset veryfast -crf 18 -threads 4 -pix_fmt yuv420p C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\shipping-composite.mp4
+exit code: 0
+
+> ffmpeg -y -loglevel error -ss 43.0 -i C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\board.mp4 -framerate 12 -i C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\industry\%03d.png -filter_complex [0:v]setpts=PTS-STARTPTS[board];[1:v]fps=30,scale=1080:1920:flags=lanczos,format=rgba,setpts=PTS-STARTPTS[art];[board][art]overlay=shortest=1:format=auto,format=yuv420p[v] -map [v] -frames:v 90 -r 30 -c:v libx264 -preset veryfast -crf 18 -threads 4 -pix_fmt yuv420p C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\industry-composite.mp4
+exit code: 0
+
+> "C:\Program Files\Git\bin\bash.exe" C:\Users\Jervie\kazdoc\.github\skills\kaz-documentary\scripts\splice.sh board.mp4 shipping-composite.mp4 915 1005 with-shipping.mp4
+exit code: 0
+
+> "C:\Program Files\Git\bin\bash.exe" C:\Users\Jervie\kazdoc\.github\skills\kaz-documentary\scripts\splice.sh with-shipping.mp4 industry-composite.mp4 1290 1380 with-inserts.mp4
+exit code: 0
+
+> "C:\Program Files\Git\bin\bash.exe" C:\Users\Jervie\kazdoc\.github\skills\kaz-documentary\scripts\mix_and_mux.sh C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\with-inserts.mp4 C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\voiceover\vo.mp3 C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\sound-bed.wav C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\mixed.mp4
+exit code: 0
+
+> ffmpeg -y -loglevel error -i C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\work\mixed.mp4 -map 0:v:0 -map 0:a:0 -c:v copy -af acompressor=threshold=0.025:ratio=10:attack=0.1:release=100,loudnorm=I=-14:TP=-2.0:LRA=11 -c:a aac -b:a 192k -movflags +faststart C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\output\trump-china-trade-war-final.mp4
+exit code: 0
+
+> ffmpeg -v error -i C:\Users\Jervie\kazdoc\projects\trump-china-trade-war\output\trump-china-trade-war-final.mp4 -f null -
+exit code: 0
+
+VERIFIED: H.264 1080x1920, 30 fps, 2550 frames, AAC, 85 seconds, full decode, no detected black frames, -14.1 LUFS.
